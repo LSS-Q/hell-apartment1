@@ -1,0 +1,152 @@
+/* Report Card Overlay */
+.report-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.report-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.report-card {
+    background: linear-gradient(135deg, #1a1a24 0%, #0d0d14 100%);
+    border: 2px solid var(--color-accent);
+    box-shadow: 0 0 30px rgba(138, 28, 28, 0.3);
+    padding: 3rem;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    animation: cardSlideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative corner accents */
+.report-card::before,
+.report-card::after {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-gold);
+    transition: all 0.5s ease;
+}
+
+.report-card::before {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.report-card::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+.report-title {
+    font-size: 2rem;
+    color: var(--color-gold);
+    margin-bottom: 2rem;
+    letter-spacing: 0.2em;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 1rem;
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.stat-value.danger {
+    color: var(--color-accent);
+}
+
+.stat-value.safe {
+    color: var(--color-gold);
+}
+
+.grade-box {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.grade-label {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.grade-rank {
+    font-size: 4rem;
+    color: var(--color-accent);
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(138, 28, 28, 0.6);
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--color-text);
+    color: var(--color-text);
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    font-family: var(--font-serif);
+}
+
+.action-btn:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

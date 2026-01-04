@@ -1,0 +1,142 @@
+/* Clue Highlighting */
+.clue-text {
+    color: var(--color-accent);
+    border-bottom: 1px dashed var(--color-accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.clue-text:hover {
+    background: rgba(144, 22, 22, 0.1);
+    /* Subtle red tint */
+    text-shadow: 0 0 5px var(--color-accent);
+}
+
+.clue-text.collected {
+    color: var(--color-text-secondary);
+    border-bottom: none;
+    cursor: default;
+    text-decoration: line-through;
+    /* Optional: differentiate explicitly */
+    opacity: 0.7;
+}
+
+/* Notebook UI */
+.notebook-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: 1px solid var(--color-text-secondary);
+    color: var(--color-text-secondary);
+    padding: 8px 16px;
+    font-family: var(--font-body);
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.notebook-btn:hover {
+    background: var(--color-text-secondary);
+    color: var(--color-bg);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.notebook-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 18, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    /* Initially hidden */
+    transition: opacity 0.3s ease;
+}
+
+.notebook-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.notebook-content {
+    width: 90%;
+    max-width: 600px;
+    height: 80%;
+    background: linear-gradient(180deg, #151520 0%, #0a0a12 100%);
+    border: 1px solid var(--color-border);
+    padding: 40px;
+    overflow-y: auto;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    font-family: var(--font-serif);
+    color: var(--color-text-primary);
+    position: relative;
+}
+
+.notebook-content h2 {
+    font-size: 2rem;
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 0.2rem;
+}
+
+.notebook-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.clue-list {
+    list-style: none;
+    padding: 0;
+}
+
+.clue-item {
+    padding: 10px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+}
+
+.clue-item .clue-name {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+}
+
+/* Toast Message */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(22, 22, 30, 0.9);
+    border: 1px solid var(--color-accent);
+    color: var(--color-text-primary);
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
